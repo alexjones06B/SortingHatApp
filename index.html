@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+    <title>Team Sorting App</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>Team Sorting App</h1>
+
+        <!-- Team Count Selection Section -->
+        <div class="setup-section" id="setupSection">
+            <h2>1. Select Number of Teams</h2>
+            <div class="team-count-selector">
+                <input type="number" id="teamCount" min="2" max="10" value="4">
+                <button onclick="setTeamCount()" class="primary-button">Set Number of Teams</button>
+            </div>
+        </div>
+
+        <!-- Team Names Section (initially hidden) -->
+        <div class="teams-section" id="teamNamesSection" style="display: none;">
+            <h2>2. Choose Team Names</h2>
+            <div class="team-name-selection">
+                <h3>Select Team Name Theme</h3>
+                <select id="teamThemeSelect" onchange="updateTeamNamePreview()" disabled>
+                    <option value="fantasy">Fantasy Creatures</option>
+                    <option value="animals">Wild Animals</option>
+                    <option value="nature">Forces of Nature</option>
+                    <option value="space">Cosmic Bodies</option>
+                    <option value="custom">Custom Names</option>
+                </select>
+                <div id="customTeamNames" style="display: none;">
+                    <input type="text" id="customTeamList" placeholder="Enter team names separated by commas">
+                    <button onclick="updateCustomTeams()">Update Custom Teams</button>
+                </div>
+                <button onclick="randomizeTeamNames()" class="secondary-button" disabled>Randomize Names</button>
+                <button onclick="confirmTeamNames()" class="primary-button" id="confirmTeamNamesBtn" disabled>Confirm
+                    Team Names</button>
+            </div>
+            <div class="houses-info" id="teamPreview">
+                <!-- Team previews will be shown here -->
+            </div>
+        </div>
+
+        <!-- Participant Input Section (initially hidden) -->
+        <div class="input-section" id="participantSection" style="display: none;">
+            <h2>3. Add Participants</h2>
+            <div class="name-input">
+                <input type="text" id="nameInput" placeholder="Enter participant's name" required disabled>
+                <button onclick="addParticipant()" disabled>Add Participant</button>
+            </div>
+            <div class="participants-list">
+                <h3>Participants</h3>
+                <ul id="participantsList"></ul>
+                <p id="participantCount">Total participants: 0</p>
+            </div>
+            <button id="sortButton" onclick="sortTeams()" disabled>Sort into Teams</button>
+        </div>
+
+        <div id="results-section" style="display: none;">
+            <h2>Team Assignments</h2>
+            <div id="teamsGrid" class="teams-grid">
+                <!-- Teams will be populated here -->
+            </div>
+            <button onclick="resetAll()">Start Over</button>
+        </div>
+    </div>
+</body>
+
+</html>
